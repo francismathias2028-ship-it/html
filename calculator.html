@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loan Calculator</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:white;
+padding:30px;
+max-width:350px;
+margin:auto;
+border-radius:10px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+button{
+background:#0a2a66;
+color:white;
+border:none;
+padding:12px;
+width:95%;
+border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Loan Calculator</h2>
+
+<input type="number" id="amount" placeholder="Loan Amount">
+
+<input type="number" id="months" placeholder="Months">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<h3>Apply for Loan</h3>
+
+<form id="loanForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<button type="submit">Submit Application</button>
+
+</form>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let amount=document.getElementById("amount").value;
+
+let months=document.getElementById("months").value;
+
+let interest=amount*0.1;
+
+let total=Number(amount)+interest;
+
+let monthly=(total/months).toFixed(2);
+
+document.getElementById("result").innerHTML=
+"Monthly Payment: "+monthly;
+
+}
+
+document.getElementById("loanForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let token="8721286574:AAErN0ZEPj6olvQ-BQ9LpoTrfN0eSLkDwX4";
+let chat_id="6258528476";
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+
+let message=`
+New Loan Application
+Name: ${name}
+Phone: ${phone}
+`;
+
+fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+chat_id:chat_id,
+text:message
+})
+
+});
+
+window.location.href="success.html";
+
+});
+
+</script>
+
+</body>
+</html>
